@@ -90,7 +90,7 @@
         goalsBox.innerHTML = (cfg.goals || []).map(function (g, i) {
             return '<button type="button" class="goal reveal" aria-pressed="false" data-goal="' + esc(g.id) + '">' +
                 '<span class="goal-num">0' + (i + 1) + '</span>' +
-                art(g.icon, '#d4ff3a') +
+                (g.photo ? '<span class="goal-photo"><img src="' + esc(g.photo) + '" alt="" loading="lazy" width="600" height="450"></span>' : art(g.icon, '#d4ff3a')) +
                 '<strong>' + esc(g.name) + '</strong>' +
                 '<small>' + esc(g.hint) + '</small>' +
                 '<span class="goal-go">Ver kit →</span>' +
@@ -121,7 +121,7 @@
     function card(p, idx) {
         var sizes = p.sizes || [];
         return '<article class="product reveal" data-idx="' + idx + '">' +
-            '<div class="product-media" style="--tile:' + esc(p.color || '#d4ff3a') + '">' + art(p.icon, p.color) +
+            '<div class="product-media' + (p.photo ? ' has-photo' : '') + '" style="--tile:' + esc(p.color || '#d4ff3a') + '">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy" width="640" height="480">' : art(p.icon, p.color)) +
                 (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : '') +
             '</div>' +
             '<div class="product-body">' +
